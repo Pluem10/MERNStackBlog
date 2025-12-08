@@ -1,21 +1,33 @@
-import React from "react";
-import Card from "../components/Card"; // import Card component
+import React, { useState } from "react";
+import Post from "../components/Post";
 
 const Home = () => {
+  const [posts, setPosts] = useState([
+    {
+      id: 1,
+      title: "Sample Post",
+      cover:
+        "https://tse3.mm.bing.net/th/id/OIP.XWg3dHcV8p2tHkRlofEFkQHaEo?cb=ucfimg2&ucfimg=1&w=1600&h=1000&rs=1&pid=ImgDetMain&o=7&rm=3",
+      author: "Author Name",
+      createdAt: "2024-06-01",
+      summary: "This is a summary of the sample post.",
+    },
+    {
+      id: 2,
+      title: "เพิ่มเติม: ข่าวใหม่",
+      cover:
+        "https://mir-s3-cdn-cf.behance.net/projects/max_808/5d7b08147314711.Y3JvcCwyMjI5LDE3NDQsMzM2LDA.jpg",
+      author: "ผู้เขียนใหม่",
+      createdAt: "2025-12-08",
+      summary: "นี่คือสรุปของข่าวที่เพิ่มเข้ามาอีกหนึ่งรายการ",
+    },
+  ]);
+
   return (
-    <div className="p-4 flex flex-wrap gap-4 justify-center">
-      <Card
-        title="New album is released!"
-        description="Click the button to listen on Spotiwhy app."
-        imgUrl="https://img.daisyui.com/images/stock/photo-1494232410401-ad00d5433cfa.webp"
-        buttonText="Listen"
-      />
-      <Card
-        title="Another album!"
-        description="Check out this cool music."
-        imgUrl="https://img.daisyui.com/images/stock/photo-1529655683826-aba9b3e77383.webp"
-        buttonText="Play"
-      />
+    <div className="space-y-4">
+      {posts.map((post) => (
+        <Post postDetail={post} key={post.id} />
+      ))}
     </div>
   );
 };
