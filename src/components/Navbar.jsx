@@ -1,3 +1,5 @@
+//ยังไม่เสร็จเลยตามไม่ทัน
+
 import React from "react";
 import { Link } from "react-router";
 
@@ -5,7 +7,6 @@ const NavBar = () => {
   const menuItems = [
     { link: "/", text: "Home" },
     { link: "/create", text: "Create" },
-    { link: "/", text: "Posts" },
   ];
 
   return (
@@ -34,7 +35,7 @@ const NavBar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow"
           >
             {menuItems.map((item) => (
-              <li>
+              <li key={item.link}>
                 <a href={item.link}>{item.text}</a>
               </li>
             ))}
@@ -49,7 +50,7 @@ const NavBar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
           {menuItems.map((item) => (
-            <li>
+            <li key={item.link}>
               <a href={item.link}>{item.text}</a>
             </li>
           ))}

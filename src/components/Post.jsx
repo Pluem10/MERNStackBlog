@@ -1,3 +1,5 @@
+//ยังไม่เสร็จเลยตามไม่ทัน
+
 const Post = ({ postDetail, index = 0 }) => {
   const { id, title, cover, author, createdAt, summary } = postDetail;
   const isEven = index % 2 === 0;
